@@ -1,0 +1,21 @@
+workflows:
+  android-debug-build:
+    name: MurodBrowser MAX Android Build
+    max_build_duration: 60
+    environment:
+      java: 17
+      vars:
+        PACKAGE_NAME: "uz.murod.browser"
+    scripts:
+      - name: Fetch llama.cpp pinned tag
+        script: |
+          if [ ! -f "app/src/main/cpp/llama.cpp/CMakeLists.txt" ]; then
+            rm -rf app/src/main/cpp/llama.cpp
+            git clone --depth 1 --branch b3600 https://github.com/ggerganov/llama.cpp.git app/src/main/cpp/llama.cpp
+          fi
+      - name: Run Unit Tests
+        script: ./gradlew testDebugUnitTest
+      - name: Build Debug APK
+        script: ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/apk/**/*.apk

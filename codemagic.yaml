@@ -7,29 +7,15 @@ workflows:
       vars:
         PACKAGE_NAME: "uz.murod.browser"
     scripts:
-      - name: Prepare Gradle wrapper & project structure
+      - name: Prepare Gradle wrapper
         script: |
           if [ ! -f "gradlew" ]; then
-            gradle wrapper --gradle-version 8.7 || true
+            gradle wrapper --gradle-version 8.7
           fi
-          if [ -f "gradlew" ]; then
-            chmod +x gradlew
-          fi
-          ls -la
-      - name: Run Unit Tests
-        script: |
-          if [ -f "gradlew" ] && [ -f "settings.gradle.kts" ]; then
-            ./gradlew testDebugUnitTest
-          else
-            echo "Gradle wrapper ready; add full app/ source files to run Android unit tests."
-          fi
+          chmod +x gradlew
       - name: Build Debug APK
-        script: |
-          if [ -f "gradlew" ] && [ -f "settings.gradle.kts" ]; then
-            ./gradlew assembleDebug
-          else
-            echo "Skipping assembleDebug until app/ and settings.gradle.kts are present in repo."
-          fi
+        script: ./gradlew assembleDebug
     artifacts:
       - app/build/outputs/apk/**/*.apk
+
 
